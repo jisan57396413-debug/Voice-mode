@@ -1,0 +1,172 @@
+<resources>
+    <string name="app_name">VoiceMod</string>
+
+    <!-- Navigation -->
+    <string name="nav_voice_mod">Voice Mod</string>
+    <string name="nav_soundboard">Soundboard</string>
+    <string name="nav_overlay">Game Bubble</string>
+
+    <!-- Header & Status -->
+    <string name="header_subtitle">PRO GAMING PRANK ENGINE</string>
+    <string name="status_live_mic">LIVE</string>
+    <string name="status_overlay_on">OVERLAY ON</string>
+    <string name="lang_toggle_label">EN / বাংলা</string>
+
+    <!-- Voice Mod Screen -->
+    <string name="hero_title">Real-Time Voice Changer</string>
+    <string name="hero_subtitle">Transform your mic &amp; prank your squad in Free Fire, BGMI &amp; voice chats</string>
+    <string name="live_mic_start">Start Live Mic</string>
+    <string name="live_mic_stop">Stop Live Mic</string>
+    <string name="live_mic_hint">Use earphones or speakerphone near game mic for prank effect without echo.</string>
+    <string name="record_prank">Record Voice</string>
+    <string name="stop_recording">Stop Rec</string>
+    <string name="play_transformed">Play Modded</string>
+    <string name="stop_playback">Stop</string>
+    <string name="save_as_button">Save to Soundboard</string>
+    <string name="voice_presets_title">Voice Effects</string>
+    <string name="dsp_controls_title">Fine-Tune DSP</string>
+    <string name="dsp_pitch">Pitch Shift</string>
+    <string name="dsp_echo">Echo / Cave</string>
+    <string name="dsp_robot">Robotize</string>
+    <string name="dsp_bass">Bass / Growl</string>
+    <string name="dsp_reset">Reset</string>
+    <string name="mic_permission_needed">Microphone permission is required for Live Voice Mod and recording.</string>
+    <string name="grant_permission">Grant Mic</string>
+    <string name="recorded_ready">Voice recorded! Tap Play Modded or switch effects to preview.</string>
+    <string name="clip_saved_toast">Saved to your Prank Soundboard!</string>
+
+    <!-- Voice Presets -->
+    <string name="preset_normal">Original</string>
+    <string name="preset_normal_desc">Clean studio mic</string>
+    <string name="preset_girl">Girl Voice</string>
+    <string name="preset_girl_desc">High pitch anime</string>
+    <string name="preset_kid">Kid / Cute</string>
+    <string name="preset_kid_desc">Playful chipmunk</string>
+    <string name="preset_monster">Monster</string>
+    <string name="preset_monster_desc">Deep giant growl</string>
+    <string name="preset_robot">Cyber Robot</string>
+    <string name="preset_robot_desc">Metallic vocoder</string>
+    <string name="preset_radio">Squad Radio</string>
+    <string name="preset_radio_desc">Walkie-talkie comms</string>
+    <string name="preset_demon">Cave Demon</string>
+    <string name="preset_demon_desc">Dark echo reverb</string>
+    <string name="preset_helium">Helium</string>
+    <string name="preset_helium_desc">Squeaky comedy</string>
+    <string name="preset_alien">Glitch Alien</string>
+    <string name="preset_alien_desc">Sci-fi wobble</string>
+
+    <!-- Soundboard Screen -->
+    <string name="soundboard_title">Prank Soundboard</string>
+    <string name="soundboard_subtitle">Tap any pad for instant in-game prank audio</string>
+    <string name="stop_all_sounds">Stop All</string>
+    <string name="master_volume">Master Volume</string>
+    <string name="cat_all">All</string>
+    <string name="cat_gaming">Gaming</string>
+    <string name="cat_comedy">Comedy</string>
+    <string name="cat_custom">My Clips</string>
+    <string name="create_tts_prank">Text-to-Voice Prank</string>
+    <string name="tts_dialog_title">Create Voice Prank Button</string>
+    <string name="tts_text_hint">Type prank phrase (e.g. Bhai revive de!)</string>
+    <string name="tts_button_name_hint">Button label (e.g. Revive Me)</string>
+    <string name="tts_voice_style">Voice Style</string>
+    <string name="tts_preview">Test Voice</string>
+    <string name="tts_save">Save Button</string>
+    <string name="tts_cancel">Cancel</string>
+    <string name="custom_clips_empty">No custom prank clips yet. Record your voice in Voice Mod or create a Text-to-Voice prank!</string>
+    <string name="share_clip">Share</string>
+    <string name="delete_clip">Delete</string>
+    <string name="pin_to_overlay">Pin to Bubble</string>
+
+    <!-- Built-in Prank Sounds -->
+    <string name="snd_airhorn">MLG Airhorn</string>
+    <string name="snd_headshot">Headshot!</string>
+    <string name="snd_booyah">Booyah Win</string>
+    <string name="snd_sad_trombone">Wah Wah</string>
+    <string name="snd_sus">Sus Alert</string>
+    <string name="snd_bonk">Bonk!</string>
+    <string name="snd_police">Police Siren</string>
+    <string name="snd_walkie">Roger Beep</string>
+    <string name="snd_laser">Laser Pew</string>
+    <string name="snd_loot">Loot Coin</string>
+    <string name="snd_countdown">Bomb Tick</string>
+    <string name="snd_fart">Troll Splat</string>
+
+    <!-- Overlay Screen -->
+    <string name="overlay_title">Floating Game Bubble</string>
+    <string name="overlay_subtitle">Keep a floating VoiceMod controller right over Free Fire &amp; online games</string>
+    <string name="overlay_launch">Launch Floating Bubble</string>
+    <string name="overlay_stop">Stop Floating Bubble</string>
+    <string name="overlay_active_badge">BUBBLE ACTIVE OVER APPS</string>
+    <string name="overlay_inactive_badge">BUBBLE OFF</string>
+    <string name="perm_overlay_title">Display Over Other Apps</string>
+    <string name="perm_overlay_desc">Required so the prank bubble floats on top of games</string>
+    <string name="perm_mic_title">Microphone Access</string>
+    <string name="perm_mic_desc">Required for real-time voice changer &amp; recording</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_desc">Keeps the floating bubble active during gameplay</string>
+    <string name="perm_granted">Ready</string>
+    <string name="perm_grant">Enable</string>
+    <string name="overlay_howto_title">How to Prank in Free Fire / Games</string>
+    <string name="overlay_howto_step1">1. Enable "Display Over Other Apps" and launch the Floating Bubble.</string>
+    <string name="overlay_howto_step2">2. Open Free Fire, BGMI, or Discord — the glowing bubble stays on screen.</string>
+    <string name="overlay_howto_step3">3. Tap the bubble to fire prank sounds or switch Girl / Monster voice instantly!</string>
+    <string name="overlay_notification_title">VoiceMod Game Bubble Active</string>
+    <string name="overlay_notification_text">Tap to return to VoiceMod controls</string>
+    <string name="overlay_permission_dialog_title">Allow Floating Overlay</string>
+    <string name="overlay_permission_dialog_body">To show the VoiceMod prank bubble on top of Free Fire and other games, please enable "Display over other apps" for VoiceMod.</string>
+    <string name="open_settings">Open Settings</string>
+
+    <!-- Clip Naming Dialog -->
+    <string name="save_clip_title">Save Prank Clip</string>
+    <string name="save_clip_hint">Clip name (e.g. Girl Revive Prank)</string>
+    <string name="save">Save</string>
+    <string name="default_clip_name">Prank Clip</string>
+
+    <!-- Picture Tap Prank Screen -->
+    <string name="nav_picture_prank">Picture Tap</string>
+    <string name="picture_tap_hint">TAP PICTURE TO PLAY SOUND</string>
+    <string name="picture_playing_badge">PLAYING VOICE...</string>
+    <string name="change_picture_btn">Change Photo</string>
+    <string name="import_video_voice_btn">Video Voice</string>
+    <string name="set_sound_btn">Set Sound</string>
+    <string name="add_picture_card_btn">Add Card</string>
+    <string name="rename_card_title">Rename Picture Card</string>
+    <string name="rename_card_hint">Card name (e.g. Omar On Fire)</string>
+    <string name="assign_sound_title">Set Sound for Picture</string>
+    <string name="import_audio_file_btn">Pick Audio File (MP3/WAV)</string>
+    <string name="use_recorded_voice_btn">Use My Recorded Voice Mod</string>
+    <string name="set_tts_phrase_btn">Type Dialogue (Bengali / English)</string>
+    <string name="built_in_sounds_label">Or Pick Instant Prank Sound</string>
+    <string name="extracting_audio_label">Extracting voice from video...</string>
+    <string name="picture_updated_toast">Picture updated!</string>
+    <string name="audio_imported_toast">Voice added to picture!</string>
+    <string name="media_error_toast">Could not load selected media.</string>
+    <string name="all_picture_cards">Picture Cards</string>
+    <string name="new_card_title">New Picture Prank</string>
+    <string name="tts_unavailable_toast">Voice language not installed on this device. Try English text or record/import audio!</string>
+    <string name="mic_init_error_toast">Microphone unavailable on this device.</string>
+    <string name="snd_omar_fire">Omar On Fire</string>
+
+    <!-- Add Sound Interface -->
+    <string name="add_sound_btn">Add Sound</string>
+    <string name="add_sound_screen_title">Add New Sound</string>
+    <string name="add_sound_screen_subtitle">Upload a video or MP3 to add its voice directly to your Home screen</string>
+    <string name="add_sound_name_hint">Sound name (optional, e.g. Omar Fire Clip)</string>
+    <string name="add_sound_pick_photo_optional">Pick Photo (Optional)</string>
+    <string name="upload_video_title">Upload</string>
+    <string name="upload_video_desc">Pick any video — converts to voice and adds to the first screen</string>
+    <string name="upload_mp3_title">MP3</string>
+    <string name="upload_mp3_desc">Click to upload MP3 / audio voice or sound to the first screen</string>
+    <string name="back">Back</string>
+    <string name="sound_added_home_toast">Added to Home screen!</string>
+
+    <!-- Select & Delete Voices -->
+    <string name="delete_voice_btn">Delete Voice</string>
+    <string name="delete_voice_desc">Select one or more voices to remove from the first screen</string>
+    <string name="select_voices_to_delete">Select Voices to Delete</string>
+    <string name="select_all">Select All</string>
+    <string name="deselect_all">Clear</string>
+    <string name="delete_selected_count">Delete (%d)</string>
+    <string name="no_voices_to_delete">No voices to delete.</string>
+    <string name="voices_deleted_toast">Selected voice deleted!</string>
+</resources>

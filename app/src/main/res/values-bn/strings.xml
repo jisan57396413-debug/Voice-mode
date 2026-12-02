@@ -1,0 +1,172 @@
+<resources>
+    <string name="app_name">VoiceMod</string>
+
+    <!-- Navigation -->
+    <string name="nav_voice_mod">ভয়েস মড</string>
+    <string name="nav_soundboard">সাউন্ডবোর্ড</string>
+    <string name="nav_overlay">গেম বাবল</string>
+
+    <!-- Header & Status -->
+    <string name="header_subtitle">গেমিং প্র্যাঙ্ক ভয়েস ইঞ্জিন</string>
+    <string name="status_live_mic">লাইভ</string>
+    <string name="status_overlay_on">বাবল চালু</string>
+    <string name="lang_toggle_label">EN / বাংলা</string>
+
+    <!-- Voice Mod Screen -->
+    <string name="hero_title">রিয়েল-টাইম ভয়েস চেঞ্জার</string>
+    <string name="hero_subtitle">ফ্রি ফায়ার, পাবজি ও ভয়েস চ্যাটে নিজের কণ্ঠ পাল্টে বন্ধুদের প্র্যাঙ্ক করুন</string>
+    <string name="live_mic_start">লাইভ মাইক চালু</string>
+    <string name="live_mic_stop">লাইভ মাইক বন্ধ</string>
+    <string name="live_mic_hint">ইকো ছাড়া ক্লিয়ার প্র্যাঙ্ক সাউন্ডের জন্য হেডফোন বা গেম মাইকের কাছে ব্যবহার করুন।</string>
+    <string name="record_prank">ভয়েস রেকর্ড</string>
+    <string name="stop_recording">রেকর্ড থামান</string>
+    <string name="play_transformed">মড প্লে করুন</string>
+    <string name="stop_playback">বন্ধ করুন</string>
+    <string name="save_as_button">সাউন্ডবোর্ডে সেভ</string>
+    <string name="voice_presets_title">ভয়েস ইফেক্টস</string>
+    <string name="dsp_controls_title">ভয়েস কাস্টমাইজ করুন</string>
+    <string name="dsp_pitch">পিচ (Pitch)</string>
+    <string name="dsp_echo">ইকো / রিভার্ব</string>
+    <string name="dsp_robot">রোবট ইফেক্ট</string>
+    <string name="dsp_bass">বেস / ভারী কণ্ঠ</string>
+    <string name="dsp_reset">রিসেট</string>
+    <string name="mic_permission_needed">লাইভ ভয়েস মড ও রেকর্ডিংয়ের জন্য মাইক্রোফোন অনুমতি প্রয়োজন।</string>
+    <string name="grant_permission">অনুমতি দিন</string>
+    <string name="recorded_ready">ভয়েস রেকর্ড হয়েছে! Mod Play চাপুন বা ইফেক্ট বদলে শুনুন।</string>
+    <string name="clip_saved_toast">সাউন্ডবোর্ডে সেভ হয়েছে!</string>
+
+    <!-- Voice Presets -->
+    <string name="preset_normal">অরিজিনাল</string>
+    <string name="preset_normal_desc">স্বাভাবিক কণ্ঠ</string>
+    <string name="preset_girl">মেয়ে কণ্ঠ</string>
+    <string name="preset_girl_desc">হাই পিচ গার্ল ভয়েস</string>
+    <string name="preset_kid">বাচ্চা কণ্ঠ</string>
+    <string name="preset_kid_desc">কিউট চিপমাঙ্ক</string>
+    <string name="preset_monster">দানব কণ্ঠ</string>
+    <string name="preset_monster_desc">গভীর ভারী কণ্ঠ</string>
+    <string name="preset_robot">সাইবার রোবট</string>
+    <string name="preset_robot_desc">রোবটিক ভোকোডার</string>
+    <string name="preset_radio">স্কোয়াড রেডিও</string>
+    <string name="preset_radio_desc">ওয়াকি-টকি সাউন্ড</string>
+    <string name="preset_demon">গুহার ভূত</string>
+    <string name="preset_demon_desc">ইকো ভৌতিক কণ্ঠ</string>
+    <string name="preset_helium">হিলিয়াম</string>
+    <string name="preset_helium_desc">মজার চিকন কণ্ঠ</string>
+    <string name="preset_alien">এলিয়েন গ্লিচ</string>
+    <string name="preset_alien_desc">সাই-ফাই কম্পন</string>
+
+    <!-- Soundboard Screen -->
+    <string name="soundboard_title">প্র্যাঙ্ক সাউন্ডবোর্ড</string>
+    <string name="soundboard_subtitle">গেমের মধ্যে সাথে সাথে প্র্যাঙ্ক সাউন্ড বাজাতে বাটনে ট্যাপ করুন</string>
+    <string name="stop_all_sounds">সব বন্ধ</string>
+    <string name="master_volume">সাউন্ড ভলিউম</string>
+    <string name="cat_all">সব</string>
+    <string name="cat_gaming">গেমিং</string>
+    <string name="cat_comedy">ফানি</string>
+    <string name="cat_custom">আমার ক্লিপ</string>
+    <string name="create_tts_prank">টেক্সট-টু-ভয়েস প্র্যাঙ্ক</string>
+    <string name="tts_dialog_title">কাস্টম ভয়েস প্র্যাঙ্ক বাটন তৈরি করুন</string>
+    <string name="tts_text_hint">কী বলবে লিখুন (যেমন: ভাই রিভাইভ দে!)</string>
+    <string name="tts_button_name_hint">বাটনের নাম (যেমন: রিভাইভ দে)</string>
+    <string name="tts_voice_style">ভয়েসের ধরন</string>
+    <string name="tts_preview">শুনে দেখুন</string>
+    <string name="tts_save">বাটন সেভ করুন</string>
+    <string name="tts_cancel">বাতিল</string>
+    <string name="custom_clips_empty">কোনো কাস্টম ক্লিপ নেই। ভয়েস রেকর্ড করুন অথবা টেক্সট-টু-ভয়েস দিয়ে তৈরি করুন!</string>
+    <string name="share_clip">শেয়ার</string>
+    <string name="delete_clip">মুছুন</string>
+    <string name="pin_to_overlay">বাবলে পিন করুন</string>
+
+    <!-- Built-in Prank Sounds -->
+    <string name="snd_airhorn">এয়ারহর্ন</string>
+    <string name="snd_headshot">হেডশট!</string>
+    <string name="snd_booyah">বুইয়াহ জিত!</string>
+    <string name="snd_sad_trombone">ওয়াহ ওয়াহ</string>
+    <string name="snd_sus">সাস অ্যালার্ট</string>
+    <string name="snd_bonk">বঙ্ক!</string>
+    <string name="snd_police">পুলিশ সাইরেন</string>
+    <string name="snd_walkie">রজার বিপ</string>
+    <string name="snd_laser">লেজার শুট</string>
+    <string name="snd_loot">লুট কয়েন</string>
+    <string name="snd_countdown">বম্ব টাইমার</string>
+    <string name="snd_fart">ফানি সাউন্ড</string>
+
+    <!-- Overlay Screen -->
+    <string name="overlay_title">ফ্লোটিং গেম বাবল</string>
+    <string name="overlay_subtitle">ফ্রি ফায়ার বা যেকোনো গেমের ওপর ভাসমান ভয়েসমড কন্ট্রোলার রাখুন</string>
+    <string name="overlay_launch">ফ্লোটিং বাবল চালু করুন</string>
+    <string name="overlay_stop">ফ্লোটিং বাবল বন্ধ করুন</string>
+    <string name="overlay_active_badge">গেম বাবল চালু আছে</string>
+    <string name="overlay_inactive_badge">গেম বাবল বন্ধ</string>
+    <string name="perm_overlay_title">অন্য অ্যাপের ওপর প্রদর্শন</string>
+    <string name="perm_overlay_desc">গেমের ওপর ভাসমান প্র্যাঙ্ক বাবল দেখানোর জন্য প্রয়োজন</string>
+    <string name="perm_mic_title">মাইক্রোফোন অনুমতি</string>
+    <string name="perm_mic_desc">রিয়েল-টাইম ভয়েস পরিবর্তন ও রেকর্ডিংয়ের জন্য</string>
+    <string name="perm_notif_title">নোটিফিকেশন</string>
+    <string name="perm_notif_desc">গেম খেলার সময় বাবল সচল রাখতে সাহায্য করে</string>
+    <string name="perm_granted">প্রস্তুত</string>
+    <string name="perm_grant">চালু করুন</string>
+    <string name="overlay_howto_title">ফ্রি ফায়ার / গেমে প্র্যাঙ্ক করার নিয়ম</string>
+    <string name="overlay_howto_step1">১. "অন্য অ্যাপের ওপর প্রদর্শন" অনুমতি দিয়ে ফ্লোটিং বাবল চালু করুন।</string>
+    <string name="overlay_howto_step2">২. এরপর ফ্রি ফায়ার বা অন্য গেম ওপেন করুন — বাবলটি স্ক্রিনে ভাসবে।</string>
+    <string name="overlay_howto_step3">৩. বাবলে ট্যাপ করে প্র্যাঙ্ক সাউন্ড বাজান বা মেয়ে/দানব ভয়েস চালু করুন!</string>
+    <string name="overlay_notification_title">VoiceMod গেম বাবল চালু আছে</string>
+    <string name="overlay_notification_text">ভয়েসমড অ্যাপে ফিরতে ট্যাপ করুন</string>
+    <string name="overlay_permission_dialog_title">ফ্লোটিং বাবল অনুমতি দিন</string>
+    <string name="overlay_permission_dialog_body">ফ্রি ফায়ার ও অন্যান্য গেমের ওপর প্র্যাঙ্ক বাবল দেখাতে VoiceMod-এর জন্য "Display over other apps" চালু করুন।</string>
+    <string name="open_settings">সেটিংস খুলুন</string>
+
+    <!-- Clip Naming Dialog -->
+    <string name="save_clip_title">প্র্যাঙ্ক ক্লিপ সেভ করুন</string>
+    <string name="save_clip_hint">ক্লিপের নাম (যেমন: গার্ল রিভাইভ প্র্যাঙ্ক)</string>
+    <string name="save">সেভ</string>
+    <string name="default_clip_name">প্র্যাঙ্ক ক্লিপ</string>
+
+    <!-- Picture Tap Prank Screen -->
+    <string name="nav_picture_prank">ছবিতে ট্যাপ</string>
+    <string name="picture_tap_hint">ছবিতে ট্যাপ করলেই আওয়াজ বাজবে</string>
+    <string name="picture_playing_badge">ভয়েস বাজছে...</string>
+    <string name="change_picture_btn">ছবি বদলান</string>
+    <string name="import_video_voice_btn">ভিডিও থেকে ভয়েস</string>
+    <string name="set_sound_btn">সাউন্ড সেট করুন</string>
+    <string name="add_picture_card_btn">নতুন কার্ড</string>
+    <string name="rename_card_title">ছবি কার্ডের নাম দিন</string>
+    <string name="rename_card_hint">নাম লিখুন (যেমন: ওমার অন ফায়ার)</string>
+    <string name="assign_sound_title">ছবির জন্য সাউন্ড সেট করুন</string>
+    <string name="import_audio_file_btn">অডিও ফাইল নিন (MP3/WAV)</string>
+    <string name="use_recorded_voice_btn">আমার রেকর্ড করা ভয়েস দিন</string>
+    <string name="set_tts_phrase_btn">কথা লিখে ভয়েস বানান (বাংলা/ইংরেজি)</string>
+    <string name="built_in_sounds_label">অথবা রেডিমেড প্র্যাঙ্ক সাউন্ড নিন</string>
+    <string name="extracting_audio_label">ভিডিও থেকে ভয়েস নেওয়া হচ্ছে...</string>
+    <string name="picture_updated_toast">ছবি সেট হয়েছে!</string>
+    <string name="audio_imported_toast">ছবিতে ভয়েস সেট হয়েছে!</string>
+    <string name="media_error_toast">ফাইলটি লোড করা যায়নি।</string>
+    <string name="all_picture_cards">সব ছবির কার্ড</string>
+    <string name="new_card_title">নতুন ছবির প্র্যাঙ্ক</string>
+    <string name="tts_unavailable_toast">এই ফোনে বাংলা ভয়েস প্যাক নেই। ইংরেজিতে লিখুন বা নিজের ভয়েস রেকর্ড/ভিডিও থেকে নিন!</string>
+    <string name="mic_init_error_toast">এই ডিভাইসে মাইক্রোফোন চালু করা যায়নি।</string>
+    <string name="snd_omar_fire">ওমার অন ফায়ার</string>
+
+    <!-- Add Sound Interface -->
+    <string name="add_sound_btn">Add Sound</string>
+    <string name="add_sound_screen_title">নতুন সাউন্ড যোগ করুন</string>
+    <string name="add_sound_screen_subtitle">ভিডিও বা MP3 আপলোড করলে সেটি প্রথম ইন্টারফেসে অ্যাড হয়ে যাবে</string>
+    <string name="add_sound_name_hint">সাউন্ডের নাম দিন (যেমন: ওমার ফায়ার ক্লিপ)</string>
+    <string name="add_sound_pick_photo_optional">ছবি সিলেক্ট করুন (ঐচ্ছিক)</string>
+    <string name="upload_video_title">আপলোড (Upload)</string>
+    <string name="upload_video_desc">এখানে ভিডিও দিলে ভিডিও থেকে ভয়েস হয়ে প্রথম পেজে অ্যাড হয়ে যাবে</string>
+    <string name="upload_mp3_title">MP3</string>
+    <string name="upload_mp3_desc">এখানে ক্লিক করে ভয়েস বা MP3 সাউন্ড আপলোড দিলে প্রথম পেজে অ্যাড হবে</string>
+    <string name="back">পেছনে</string>
+    <string name="sound_added_home_toast">প্রথম পেজে অ্যাড হয়েছে!</string>
+
+    <!-- Select & Delete Voices -->
+    <string name="delete_voice_btn">ভয়েস ডিলিট</string>
+    <string name="delete_voice_desc">প্রথম পেজ থেকে বাদ দিতে ভয়েস সিলেক্ট করে ডিলিট করুন</string>
+    <string name="select_voices_to_delete">ডিলিট করার ভয়েস সিলেক্ট করুন</string>
+    <string name="select_all">সব সিলেক্ট</string>
+    <string name="deselect_all">বাদ দিন</string>
+    <string name="delete_selected_count">ডিলিট (%d)</string>
+    <string name="no_voices_to_delete">ডিলিট করার মতো কোনো ভয়েস নেই।</string>
+    <string name="voices_deleted_toast">সিলেক্ট করা ভয়েস ডিলিট হয়েছে!</string>
+</resources>
