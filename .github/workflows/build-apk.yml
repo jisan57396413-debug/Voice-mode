@@ -59,38 +59,31 @@ jobs:
         run: gradle :app:testDebugUnitTest --tests "com.example.VoiceDspTest" --no-daemon
 
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
-
-      - name: Rename Debug APK for easy download
         run: |
+          gradle assembleDebug --no-daemon
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk dist/VoiceMod-debug.apk
 
-      - name: Upload Debug APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: VoiceMod-Debug-APK
-          path: dist/VoiceMod-debug.apk
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Build Signed Release APK (when keystore secrets are configured)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.STORE_PASSWORD != '' && secrets.KEY_PASSWORD != '' }}
+      - name: Build Signed Release APK (optional)
         env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > my-upload-key.jks
-          export KEYSTORE_PATH="$PWD/my-upload-key.jks"
-          gradle assembleRelease --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk dist/VoiceMod-release.apk
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
+            export KEYSTORE_PATH="$PWD/my-upload-key.jks"
+            gradle assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk dist/VoiceMod-release.apk
+          else
+            echo "Skipping signed release build (no release keystore secrets set)."
+          fi
 
-      - name: Upload Signed Release APK Artifact
-        if: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.STORE_PASSWORD != '' && secrets.KEY_PASSWORD != '' }}
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: VoiceMod-Release-APK
-          path: dist/VoiceMod-release.apk
+          name: VoiceMod-APK
+          path: dist/*.apk
           if-no-files-found: error
           retention-days: 30
 
