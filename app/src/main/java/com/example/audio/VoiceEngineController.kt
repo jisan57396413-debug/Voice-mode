@@ -51,10 +51,14 @@ class VoiceEngineController private constructor(private val appContext: Context)
     private val _masterVolume = MutableStateFlow(1.0f)
     val masterVolume: StateFlow<Float> = _masterVolume.asStateFlow()
 
+    private val _speakerBoostEnabled = MutableStateFlow(true)
+    val speakerBoostEnabled: StateFlow<Boolean> = _speakerBoostEnabled.asStateFlow()
+
     init {
         liveVoiceEngine.updateParameters(_dspParams.value)
         _customClips.value = clipRepository.loadClips()
         _pictureCards.value = pictureCardRepository.loadCards()
+        prankSoundEngine.speakerBoostEnabled = _speakerBoostEnabled.value
     }
 
     fun selectPreset(presetId: VoicePresetId) {
@@ -78,6 +82,12 @@ class VoiceEngineController private constructor(private val appContext: Context)
         val clamped = volume.coerceIn(0f, 1f)
         _masterVolume.value = clamped
         prankSoundEngine.masterVolume = clamped
+    }
+
+    fun toggleSpeakerBoost() {
+        val next = !_speakerBoostEnabled.value
+        _speakerBoostEnabled.value = next
+        prankSoundEngine.speakerBoostEnabled = next
     }
 
     fun setOverlayRunning(running: Boolean) {

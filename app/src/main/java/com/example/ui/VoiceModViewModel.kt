@@ -55,6 +55,7 @@ class VoiceModViewModel(application: Application) : AndroidViewModel(application
     val pictureCards: StateFlow<List<PictureSoundCard>> = controller.pictureCards
     val playingSoundIds: StateFlow<Set<String>> = controller.prankSoundEngine.playingIds
     val masterVolume: StateFlow<Float> = controller.masterVolume
+    val speakerBoostEnabled: StateFlow<Boolean> = controller.speakerBoostEnabled
     val isOverlayRunning: StateFlow<Boolean> = controller.isOverlayRunning
     val isTtsReady: StateFlow<Boolean> = controller.ttsPrankManager.isReady
 
@@ -224,6 +225,10 @@ class VoiceModViewModel(application: Application) : AndroidViewModel(application
 
     fun setMasterVolume(volume: Float) {
         controller.setMasterVolume(volume)
+    }
+
+    fun toggleSpeakerBoost() {
+        controller.toggleSpeakerBoost()
     }
 
     fun playBuiltInSound(soundId: String) {

@@ -78,6 +78,7 @@ class FloatingOverlayService : Service() {
 
     // Dynamic UI references inside expanded panel
     private var micButtonView: TextView? = null
+    private var boostButtonView: TextView? = null
     private var presetContainer: GridLayout? = null
     private var soundContainer: GridLayout? = null
     private var activePresetBadge: TextView? = null
@@ -107,12 +108,13 @@ class FloatingOverlayService : Service() {
             combine(
                 controller.activePreset,
                 controller.liveVoiceEngine.isLiveMicActive,
+                controller.speakerBoostEnabled,
                 controller.customClips,
                 controller.pictureCards
-            ) { preset, liveMic, clips, cards ->
-                OverlayUiState(preset, liveMic, clips, cards)
+            ) { preset, liveMic, boostEnabled, clips, cards ->
+                OverlayUiState(preset, liveMic, boostEnabled, clips, cards)
             }.collect { state ->
-                refreshPanelState(state.preset, state.liveMic, state.clips, state.cards)
+                refreshPanelState(state.preset, state.liveMic, state.boostEnabled, state.clips, state.cards)
             }
         }
     }
@@ -368,6 +370,33 @@ class FloatingOverlayService : Service() {
         card.addView(scroll)
         card.addView(SpaceView(dp(8)))
 
+        // Speaker Boost Toggle Button (helps feed loudspeaker audio into game mic)
+        val boostBtn = TextView(this).apply {
+            text = getString(R.string.speaker_boost_on)
+            gravity = Gravity.CENTER
+            setTextColor(Color.parseColor("#0A0D14"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+            setTypeface(Typeface.DEFAULT_BOLD)
+            setPadding(dp(10), dp(7), dp(10), dp(7))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(10).toFloat()
+                setColor(Color.parseColor("#39FF88"))
+            }
+            setOnClickListener {
+                it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                controller.toggleSpeakerBoost()
+            }
+        }
+        boostButtonView = boostBtn
+        card.addView(
+            boostBtn,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        )
+        card.addView(SpaceView(dp(6)))
+
         // Stop All Sound Button
         val stopAllBtn = TextView(this).apply {
             text = getString(R.string.stop_all_sounds).uppercase()
@@ -412,6 +441,7 @@ class FloatingOverlayService : Service() {
     private data class OverlayUiState(
         val preset: VoicePresetId,
         val liveMic: Boolean,
+        val boostEnabled: Boolean,
         val clips: List<CustomPrankClip>,
         val cards: List<com.example.audio.PictureSoundCard>
     )
@@ -419,11 +449,26 @@ class FloatingOverlayService : Service() {
     private fun refreshPanelState(
         activePreset: VoicePresetId,
         isLiveMic: Boolean,
+        boostEnabled: Boolean,
         customClips: List<CustomPrankClip>,
         pictureCards: List<com.example.audio.PictureSoundCard>
     ) {
         val presetMeta = VoicePresets.byId(activePreset)
         activePresetBadge?.text = getString(presetMeta.nameRes)
+
+        boostButtonView?.apply {
+            text = getString(if (boostEnabled) R.string.speaker_boost_on else R.string.speaker_boost_off)
+            setTextColor(if (boostEnabled) Color.parseColor("#0A0D14") else Color.parseColor("#B6C2DC"))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(10).toFloat()
+                if (boostEnabled) {
+                    setColor(Color.parseColor("#39FF88"))
+                } else {
+                    setColor(Color.parseColor("#1A2234"))
+                    setStroke(dp(1), Color.parseColor("#3A4766"))
+                }
+            }
+        }
 
         bubbleRingDrawable?.setStroke(
             dp(2),

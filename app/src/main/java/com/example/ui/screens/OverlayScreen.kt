@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -38,6 +39,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -61,10 +63,12 @@ fun OverlayScreen(
     hasOverlayPermission: Boolean,
     hasMicPermission: Boolean,
     hasNotificationPermission: Boolean,
+    speakerBoostEnabled: Boolean,
     activePreset: VoicePresetId,
     onRequestOverlayPermission: () -> Unit,
     onRequestMicPermission: () -> Unit,
     onRequestNotificationPermission: () -> Unit,
+    onToggleSpeakerBoost: () -> Unit,
     onLaunchOverlay: () -> Unit,
     onStopOverlay: () -> Unit,
     modifier: Modifier = Modifier
@@ -218,6 +222,51 @@ fun OverlayScreen(
                             isGranted = hasNotificationPermission,
                             onAction = onRequestNotificationPermission,
                             testTag = "enable_notif_perm_button"
+                        )
+                    }
+                }
+            }
+
+            // 2b. Game Speaker Boost Toggle
+            item {
+                Card(
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(
+                        1.dp,
+                        if (speakerBoostEnabled) ext.neonLime.copy(alpha = 0.65f)
+                        else MaterialTheme.colorScheme.outlineVariant
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.VolumeUp,
+                            contentDescription = locString(R.string.speaker_boost_title),
+                            tint = if (speakerBoostEnabled) ext.neonLime else MaterialTheme.colorScheme.primary
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = locString(R.string.speaker_boost_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = locString(R.string.speaker_boost_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = speakerBoostEnabled,
+                            onCheckedChange = { onToggleSpeakerBoost() },
+                            modifier = Modifier.testTag("speaker_boost_switch")
                         )
                     }
                 }

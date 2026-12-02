@@ -5,6 +5,7 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaPlayer
+import android.media.audiofx.LoudnessEnhancer
 import com.example.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,18 +33,23 @@ class PrankSoundEngine(private val context: Context) {
 
     companion object {
         private const val SR = 22050
+        private const val BOOST_GAIN_MB = 1000
     }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val cache = ConcurrentHashMap<String, ShortArray>()
     private val activeTracks = CopyOnWriteArrayList<AudioTrack>()
     private val activePlayers = ConcurrentHashMap<String, MediaPlayer>()
+    private val activeEnhancers = ConcurrentHashMap<Int, LoudnessEnhancer>()
 
     private val _playingIds = MutableStateFlow<Set<String>>(emptySet())
     val playingIds: StateFlow<Set<String>> = _playingIds.asStateFlow()
 
     @Volatile
     var masterVolume: Float = 1.0f
+
+    @Volatile
+    var speakerBoostEnabled: Boolean = true
 
     fun playBuiltIn(id: String, extraPlayingTag: String? = null) {
         val tag = extraPlayingTag ?: id
@@ -61,6 +67,7 @@ class PrankSoundEngine(private val context: Context) {
         scope.launch {
             // Stop previous instance of the same clip so rapid re-tap restarts cleanly
             activePlayers.remove(tag)?.let { prev ->
+                releaseEnhancer(runCatching { prev.audioSessionId }.getOrDefault(0))
                 runCatching { prev.stop() }
                 runCatching { prev.release() }
             }
@@ -84,17 +91,22 @@ class PrankSoundEngine(private val context: Context) {
             val vol = masterVolume.coerceIn(0f, 1f)
             runCatching { player.setVolume(vol, vol) }
 
+            val sessionId = runCatching { player.audioSessionId }.getOrDefault(0)
+            attachBoostIfEnabled(sessionId)
+
             activePlayers[tag] = player
             _playingIds.value = _playingIds.value + tag
 
             player.setOnCompletionListener { mp ->
                 activePlayers.remove(tag, mp)
                 _playingIds.value = _playingIds.value - tag
+                releaseEnhancer(sessionId)
                 runCatching { mp.release() }
             }
             player.setOnErrorListener { mp, _, _ ->
                 activePlayers.remove(tag, mp)
                 _playingIds.value = _playingIds.value - tag
+                releaseEnhancer(sessionId)
                 runCatching { mp.release() }
                 true
             }
@@ -117,6 +129,10 @@ class PrankSoundEngine(private val context: Context) {
             runCatching { mp.release() }
         }
 
+        val enhancers = activeEnhancers.values.toList()
+        activeEnhancers.clear()
+        enhancers.forEach { le -> runCatching { le.release() } }
+
         val snapshot = activeTracks.toList()
         activeTracks.clear()
         _playingIds.value = emptySet()
@@ -128,12 +144,32 @@ class PrankSoundEngine(private val context: Context) {
         }
     }
 
+    private fun attachBoostIfEnabled(audioSessionId: Int) {
+        if (!speakerBoostEnabled || audioSessionId <= 0) return
+        runCatching {
+            activeEnhancers.remove(audioSessionId)?.let { old -> runCatching { old.release() } }
+            LoudnessEnhancer(audioSessionId).apply {
+                setTargetGain(BOOST_GAIN_MB)
+                enabled = true
+                activeEnhancers[audioSessionId] = this
+            }
+        }
+    }
+
+    private fun releaseEnhancer(audioSessionId: Int) {
+        if (audioSessionId <= 0) return
+        activeEnhancers.remove(audioSessionId)?.let { le ->
+            runCatching { le.release() }
+        }
+    }
+
     private fun playPcm(id: String, sampleRate: Int, pcm: ShortArray) {
         if (pcm.isEmpty()) return
 
         while (activeTracks.size >= 4) {
             val oldest = activeTracks.firstOrNull() ?: break
             activeTracks.remove(oldest)
+            releaseEnhancer(runCatching { oldest.audioSessionId }.getOrDefault(0))
             runCatching { oldest.stop() }
             runCatching { oldest.release() }
         }
@@ -171,6 +207,9 @@ class PrankSoundEngine(private val context: Context) {
             null
         } ?: return
 
+        val sessionId = runCatching { track.audioSessionId }.getOrDefault(0)
+        attachBoostIfEnabled(sessionId)
+
         activeTracks.add(track)
         _playingIds.value = _playingIds.value + id
 
@@ -193,6 +232,7 @@ class PrankSoundEngine(private val context: Context) {
         } finally {
             activeTracks.remove(track)
             _playingIds.value = _playingIds.value - id
+            releaseEnhancer(sessionId)
             runCatching { track.stop() }
             runCatching { track.release() }
         }

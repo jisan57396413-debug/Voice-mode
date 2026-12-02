@@ -106,6 +106,7 @@ fun VoiceModApp(
     val pictureCards by viewModel.pictureCards.collectAsStateWithLifecycle()
     val isExtractingMedia by viewModel.isExtractingMedia.collectAsStateWithLifecycle()
     val playingSoundIds by viewModel.playingSoundIds.collectAsStateWithLifecycle()
+    val speakerBoostEnabled by viewModel.speakerBoostEnabled.collectAsStateWithLifecycle()
     val isOverlayRunning by viewModel.isOverlayRunning.collectAsStateWithLifecycle()
 
     var hasMicPermission by remember {
@@ -272,6 +273,7 @@ fun VoiceModApp(
                             hasOverlayPermission = hasOverlayPermission,
                             hasMicPermission = hasMicPermission,
                             hasNotificationPermission = hasNotificationPermission,
+                            speakerBoostEnabled = speakerBoostEnabled,
                             activePreset = activePreset,
                             onRequestOverlayPermission = openOverlaySettings,
                             onRequestMicPermission = {
@@ -284,6 +286,7 @@ fun VoiceModApp(
                                     )
                                 }
                             },
+                            onToggleSpeakerBoost = viewModel::toggleSpeakerBoost,
                             onLaunchOverlay = handleLaunchOverlay,
                             onStopOverlay = viewModel::stopFloatingOverlay
                         )
