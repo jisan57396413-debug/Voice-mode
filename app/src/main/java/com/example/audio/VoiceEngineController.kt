@@ -54,11 +54,18 @@ class VoiceEngineController private constructor(private val appContext: Context)
     private val _speakerBoostEnabled = MutableStateFlow(true)
     val speakerBoostEnabled: StateFlow<Boolean> = _speakerBoostEnabled.asStateFlow()
 
+    private val _singleSoundMode = MutableStateFlow(true)
+    val singleSoundMode: StateFlow<Boolean> = _singleSoundMode.asStateFlow()
+
+    private val _hapticEnabled = MutableStateFlow(true)
+    val hapticEnabled: StateFlow<Boolean> = _hapticEnabled.asStateFlow()
+
     init {
         liveVoiceEngine.updateParameters(_dspParams.value)
         _customClips.value = clipRepository.loadClips()
         _pictureCards.value = pictureCardRepository.loadCards()
         prankSoundEngine.speakerBoostEnabled = _speakerBoostEnabled.value
+        prankSoundEngine.singleSoundMode = _singleSoundMode.value
     }
 
     fun selectPreset(presetId: VoicePresetId) {
@@ -84,10 +91,22 @@ class VoiceEngineController private constructor(private val appContext: Context)
         prankSoundEngine.masterVolume = clamped
     }
 
+    fun setSpeakerBoostEnabled(enabled: Boolean) {
+        _speakerBoostEnabled.value = enabled
+        prankSoundEngine.speakerBoostEnabled = enabled
+    }
+
     fun toggleSpeakerBoost() {
-        val next = !_speakerBoostEnabled.value
-        _speakerBoostEnabled.value = next
-        prankSoundEngine.speakerBoostEnabled = next
+        setSpeakerBoostEnabled(!_speakerBoostEnabled.value)
+    }
+
+    fun setSingleSoundMode(enabled: Boolean) {
+        _singleSoundMode.value = enabled
+        prankSoundEngine.singleSoundMode = enabled
+    }
+
+    fun setHapticEnabled(enabled: Boolean) {
+        _hapticEnabled.value = enabled
     }
 
     fun setOverlayRunning(running: Boolean) {
@@ -331,6 +350,13 @@ class VoiceEngineController private constructor(private val appContext: Context)
             }
             list.filterNot { it.id in cardIds }
         }
+    }
+
+    fun restoreDefaultOmarCard(): Boolean {
+        val defaultCard = pictureCardRepository.defaultCards().firstOrNull() ?: return false
+        if (_pictureCards.value.any { it.id == defaultCard.id }) return false
+        updateCards { list -> listOf(defaultCard) + list }
+        return true
     }
 
     private fun updateCards(transform: (List<PictureSoundCard>) -> List<PictureSoundCard>) {

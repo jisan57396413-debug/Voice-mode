@@ -90,7 +90,7 @@ class PictureCardRepository(private val context: Context) {
         metaFile.writeText(arr.toString())
     }
 
-    private fun defaultCards(): List<PictureSoundCard> = listOf(
+    fun defaultCards(): List<PictureSoundCard> = listOf(
         PictureSoundCard(
             id = "card_omar_fire",
             title = "Omar On Fire",

@@ -7,6 +7,7 @@ import android.net.Uri
 import androidx.core.content.FileProvider
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -37,6 +38,10 @@ class VoiceModViewModel(application: Application) : AndroidViewModel(application
 
     companion object {
         private val KEY_IS_BENGALI = booleanPreferencesKey("is_bengali")
+        private val KEY_MASTER_VOLUME = floatPreferencesKey("master_volume")
+        private val KEY_SPEAKER_BOOST = booleanPreferencesKey("speaker_boost")
+        private val KEY_SINGLE_SOUND = booleanPreferencesKey("single_sound_mode")
+        private val KEY_HAPTIC_ENABLED = booleanPreferencesKey("haptic_enabled")
     }
 
     private val appContext = application.applicationContext
@@ -56,6 +61,8 @@ class VoiceModViewModel(application: Application) : AndroidViewModel(application
     val playingSoundIds: StateFlow<Set<String>> = controller.prankSoundEngine.playingIds
     val masterVolume: StateFlow<Float> = controller.masterVolume
     val speakerBoostEnabled: StateFlow<Boolean> = controller.speakerBoostEnabled
+    val singleSoundMode: StateFlow<Boolean> = controller.singleSoundMode
+    val hapticEnabled: StateFlow<Boolean> = controller.hapticEnabled
     val isOverlayRunning: StateFlow<Boolean> = controller.isOverlayRunning
     val isTtsReady: StateFlow<Boolean> = controller.ttsPrankManager.isReady
 
@@ -76,20 +83,27 @@ class VoiceModViewModel(application: Application) : AndroidViewModel(application
 
     init {
         viewModelScope.launch {
-            appContext.voiceModDataStore.data
-                .map { prefs -> prefs[KEY_IS_BENGALI] ?: true }
-                .collect { bn -> _isBengali.value = bn }
+            appContext.voiceModDataStore.data.collect { prefs ->
+                _isBengali.value = prefs[KEY_IS_BENGALI] ?: true
+                controller.setMasterVolume(prefs[KEY_MASTER_VOLUME] ?: 1.0f)
+                controller.setSpeakerBoostEnabled(prefs[KEY_SPEAKER_BOOST] ?: true)
+                controller.setSingleSoundMode(prefs[KEY_SINGLE_SOUND] ?: true)
+                controller.setHapticEnabled(prefs[KEY_HAPTIC_ENABLED] ?: true)
+            }
+        }
+    }
+
+    fun setBengali(bn: Boolean) {
+        _isBengali.value = bn
+        viewModelScope.launch {
+            appContext.voiceModDataStore.edit { prefs ->
+                prefs[KEY_IS_BENGALI] = bn
+            }
         }
     }
 
     fun toggleLanguage() {
-        val next = !_isBengali.value
-        _isBengali.value = next
-        viewModelScope.launch {
-            appContext.voiceModDataStore.edit { prefs ->
-                prefs[KEY_IS_BENGALI] = next
-            }
-        }
+        setBengali(!_isBengali.value)
     }
 
     fun selectPreset(presetId: VoicePresetId) {
@@ -224,11 +238,51 @@ class VoiceModViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun setMasterVolume(volume: Float) {
-        controller.setMasterVolume(volume)
+        val clamped = volume.coerceIn(0f, 1f)
+        controller.setMasterVolume(clamped)
+        viewModelScope.launch {
+            appContext.voiceModDataStore.edit { prefs ->
+                prefs[KEY_MASTER_VOLUME] = clamped
+            }
+        }
+    }
+
+    fun setSpeakerBoostEnabled(enabled: Boolean) {
+        controller.setSpeakerBoostEnabled(enabled)
+        viewModelScope.launch {
+            appContext.voiceModDataStore.edit { prefs ->
+                prefs[KEY_SPEAKER_BOOST] = enabled
+            }
+        }
     }
 
     fun toggleSpeakerBoost() {
-        controller.toggleSpeakerBoost()
+        setSpeakerBoostEnabled(!speakerBoostEnabled.value)
+    }
+
+    fun setSingleSoundMode(enabled: Boolean) {
+        controller.setSingleSoundMode(enabled)
+        viewModelScope.launch {
+            appContext.voiceModDataStore.edit { prefs ->
+                prefs[KEY_SINGLE_SOUND] = enabled
+            }
+        }
+    }
+
+    fun setHapticEnabled(enabled: Boolean) {
+        controller.setHapticEnabled(enabled)
+        viewModelScope.launch {
+            appContext.voiceModDataStore.edit { prefs ->
+                prefs[KEY_HAPTIC_ENABLED] = enabled
+            }
+        }
+    }
+
+    fun restoreDefaultOmarCard() {
+        val restored = controller.restoreDefaultOmarCard()
+        _snackbarEvents.tryEmit(
+            if (restored) R.string.settings_restored_toast else R.string.settings_already_present_toast
+        )
     }
 
     fun playBuiltInSound(soundId: String) {

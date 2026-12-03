@@ -173,4 +173,29 @@
     <string name="delete_selected_count">ডিলিট (%d)</string>
     <string name="no_voices_to_delete">ডিলিট করার মতো কোনো ভয়েস নেই।</string>
     <string name="voices_deleted_toast">সিলেক্ট করা ভয়েস ডিলিট হয়েছে!</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_subtitle">অডিও, গেম বাবল, ভাষা ও ভয়েস লাইব্রেরি কন্ট্রোল করুন</string>
+    <string name="settings_sec_general">ভাষা ও কন্ট্রোল</string>
+    <string name="settings_language_title">অ্যাপের ভাষা</string>
+    <string name="settings_language_desc">বাংলা অথবা ইংরেজি ভাষা বেছে নিন</string>
+    <string name="settings_lang_bn">বাংলা</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_haptic_title">ট্যাপ ভাইব্রেশন</string>
+    <string name="settings_haptic_desc">ছবিতে ট্যাপ করলে হালকা ভাইব্রেট করবে</string>
+    <string name="settings_sec_audio">সাউন্ড ও গেম অডিও</string>
+    <string name="settings_single_sound_title">একসাথে একটি সাউন্ড বাজবে</string>
+    <string name="settings_single_sound_desc">নতুন ছবিতে চাপলে আগের বাজা সাউন্ড অটো থেমে যাবে</string>
+    <string name="settings_sec_bubble">গেম বাবল ও অনুমতি</string>
+    <string name="settings_open_bubble_setup">গেম বাবল সেটিংস খুলুন</string>
+    <string name="settings_sec_library">ভয়েস লাইব্রেরি</string>
+    <string name="settings_saved_voices_count">মোট সেভ করা ভয়েস: %dটি</string>
+    <string name="settings_manage_voices">সাউন্ড যোগ বা ডিলিট করুন</string>
+    <string name="settings_restore_default">ওমার অন ফায়ার রিস্টোর করুন</string>
+    <string name="settings_restore_default_desc">ডিলিট করে ফেললে ডিফল্ট ওমার অন ফায়ার কার্ডটি ফিরিয়ে আনুন</string>
+    <string name="settings_restored_toast">ওমার অন ফায়ার কার্ড ফিরে এসেছে!</string>
+    <string name="settings_already_present_toast">ওমার অন ফায়ার কার্ডটি ইতিমধ্যেই আছে।</string>
+    <string name="settings_sec_about">ব্যবহারবিধি ও অ্যাপ তথ্য</string>
+    <string name="settings_app_version">VoiceMod v1.0 · ফ্রি ফায়ার প্র্যাঙ্ক এডিশন</string>
 </resources>

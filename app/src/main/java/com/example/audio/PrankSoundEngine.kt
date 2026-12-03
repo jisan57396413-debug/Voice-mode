@@ -51,6 +51,9 @@ class PrankSoundEngine(private val context: Context) {
     @Volatile
     var speakerBoostEnabled: Boolean = true
 
+    @Volatile
+    var singleSoundMode: Boolean = true
+
     fun playBuiltIn(id: String, extraPlayingTag: String? = null) {
         val tag = extraPlayingTag ?: id
         if (id == "omar_fire") {
@@ -58,6 +61,7 @@ class PrankSoundEngine(private val context: Context) {
             return
         }
         scope.launch {
+            if (singleSoundMode) stopAll()
             val pcm = cache.getOrPut(id) { synthesizeSound(id) }
             playPcm(tag, SR, pcm)
         }
@@ -65,11 +69,15 @@ class PrankSoundEngine(private val context: Context) {
 
     fun playRawResource(tag: String, rawResId: Int) {
         scope.launch {
-            // Stop previous instance of the same clip so rapid re-tap restarts cleanly
-            activePlayers.remove(tag)?.let { prev ->
-                releaseEnhancer(runCatching { prev.audioSessionId }.getOrDefault(0))
-                runCatching { prev.stop() }
-                runCatching { prev.release() }
+            if (singleSoundMode) {
+                stopAll()
+            } else {
+                // Stop previous instance of the same clip so rapid re-tap restarts cleanly
+                activePlayers.remove(tag)?.let { prev ->
+                    releaseEnhancer(runCatching { prev.audioSessionId }.getOrDefault(0))
+                    runCatching { prev.stop() }
+                    runCatching { prev.release() }
+                }
             }
 
             val player = try {
@@ -116,6 +124,7 @@ class PrankSoundEngine(private val context: Context) {
 
     fun playCustomFile(id: String, filePath: String) {
         scope.launch {
+            if (singleSoundMode) stopAll()
             val loaded = WavFileUtil.readWavPcm(File(filePath)) ?: return@launch
             playPcm(id, loaded.first, loaded.second)
         }

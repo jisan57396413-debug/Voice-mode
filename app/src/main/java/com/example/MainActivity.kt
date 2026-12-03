@@ -13,6 +13,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,11 +27,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.BubbleChart
-import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.rounded.Settings as MaterialSettingsIcon
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -50,9 +53,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -73,12 +79,14 @@ import com.example.ui.rememberLocalizedContext
 import com.example.ui.screens.AddSoundScreen
 import com.example.ui.screens.OverlayScreen
 import com.example.ui.screens.PictureTapScreen
+import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.LocalVoiceModColors
 import com.example.ui.theme.VoiceModTheme
 
 const val ROUTE_PICTURE_TAP = "picture_tap"
 const val ROUTE_ADD_SOUND = "add_sound"
 const val ROUTE_OVERLAY = "overlay"
+const val ROUTE_SETTINGS = "settings"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -106,7 +114,10 @@ fun VoiceModApp(
     val pictureCards by viewModel.pictureCards.collectAsStateWithLifecycle()
     val isExtractingMedia by viewModel.isExtractingMedia.collectAsStateWithLifecycle()
     val playingSoundIds by viewModel.playingSoundIds.collectAsStateWithLifecycle()
+    val masterVolume by viewModel.masterVolume.collectAsStateWithLifecycle()
     val speakerBoostEnabled by viewModel.speakerBoostEnabled.collectAsStateWithLifecycle()
+    val singleSoundMode by viewModel.singleSoundMode.collectAsStateWithLifecycle()
+    val hapticEnabled by viewModel.hapticEnabled.collectAsStateWithLifecycle()
     val isOverlayRunning by viewModel.isOverlayRunning.collectAsStateWithLifecycle()
 
     var hasMicPermission by remember {
@@ -206,6 +217,7 @@ fun VoiceModApp(
                     isOverlayRunning = isOverlayRunning,
                     isOnAddSound = currentRoute == ROUTE_ADD_SOUND,
                     isOnOverlay = currentRoute == ROUTE_OVERLAY,
+                    isOnSettings = currentRoute == ROUTE_SETTINGS,
                     onOpenAddSound = {
                         if (currentRoute != ROUTE_ADD_SOUND) {
                             navController.navigate(ROUTE_ADD_SOUND) {
@@ -222,7 +234,15 @@ fun VoiceModApp(
                             }
                         }
                     },
-                    onToggleLanguage = viewModel::toggleLanguage
+                    onToggleSettingsScreen = {
+                        if (currentRoute == ROUTE_SETTINGS) {
+                            navController.popBackStack()
+                        } else {
+                            navController.navigate(ROUTE_SETTINGS) {
+                                launchSingleTop = true
+                            }
+                        }
+                    }
                 )
             }
         ) { innerPadding ->
@@ -240,6 +260,7 @@ fun VoiceModApp(
                             cards = pictureCards,
                             playingSoundIds = playingSoundIds,
                             isExtractingMedia = isExtractingMedia,
+                            hapticEnabled = hapticEnabled,
                             onPlayCard = viewModel::playPictureCard,
                             onStopAll = viewModel::stopAllSounds,
                             onPickImageForCard = viewModel::setPictureCardImage,
@@ -291,6 +312,52 @@ fun VoiceModApp(
                             onStopOverlay = viewModel::stopFloatingOverlay
                         )
                     }
+
+                    composable(ROUTE_SETTINGS) {
+                        SettingsScreen(
+                            isBengali = isBengali,
+                            hapticEnabled = hapticEnabled,
+                            masterVolume = masterVolume,
+                            speakerBoostEnabled = speakerBoostEnabled,
+                            singleSoundMode = singleSoundMode,
+                            isOverlayRunning = isOverlayRunning,
+                            hasOverlayPermission = hasOverlayPermission,
+                            hasMicPermission = hasMicPermission,
+                            hasNotificationPermission = hasNotificationPermission,
+                            cardsCount = pictureCards.size,
+                            onSelectBengali = viewModel::setBengali,
+                            onHapticChanged = viewModel::setHapticEnabled,
+                            onMasterVolumeChanged = viewModel::setMasterVolume,
+                            onSpeakerBoostChanged = viewModel::setSpeakerBoostEnabled,
+                            onSingleSoundChanged = viewModel::setSingleSoundMode,
+                            onStopAllSounds = viewModel::stopAllSounds,
+                            onLaunchOverlay = handleLaunchOverlay,
+                            onStopOverlay = viewModel::stopFloatingOverlay,
+                            onOpenBubbleSetup = {
+                                navController.navigate(ROUTE_OVERLAY) {
+                                    launchSingleTop = true
+                                }
+                            },
+                            onRequestOverlayPermission = openOverlaySettings,
+                            onRequestMicPermission = {
+                                micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                            },
+                            onRequestNotificationPermission = {
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                    notificationPermissionLauncher.launch(
+                                        Manifest.permission.POST_NOTIFICATIONS
+                                    )
+                                }
+                            },
+                            onOpenAddSound = {
+                                navController.navigate(ROUTE_ADD_SOUND) {
+                                    launchSingleTop = true
+                                }
+                            },
+                            onRestoreDefaultCard = viewModel::restoreDefaultOmarCard,
+                            onNavigateBack = { navController.popBackStack() }
+                        )
+                    }
                 }
             }
         }
@@ -326,9 +393,10 @@ private fun VoiceModTopHeader(
     isOverlayRunning: Boolean,
     isOnAddSound: Boolean,
     isOnOverlay: Boolean,
+    isOnSettings: Boolean,
     onOpenAddSound: () -> Unit,
     onToggleOverlayScreen: () -> Unit,
-    onToggleLanguage: () -> Unit
+    onToggleSettingsScreen: () -> Unit
 ) {
     val ext = LocalVoiceModColors.current
     Surface(
@@ -339,17 +407,33 @@ private fun VoiceModTopHeader(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(horizontal = 10.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .border(2.dp, MaterialTheme.colorScheme.primary, CircleShape)
+                    .testTag("top_left_corner_logo")
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.img_user_corner_logo),
+                    contentDescription = locString(R.string.app_name),
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = locString(R.string.app_name).uppercase(),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = locString(R.string.header_subtitle),
@@ -419,23 +503,30 @@ private fun VoiceModTopHeader(
                 }
             }
 
-            // Language toggle
+            // Settings button
             Surface(
-                onClick = onToggleLanguage,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                onClick = onToggleSettingsScreen,
+                color = if (isOnSettings) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                },
                 shape = RoundedCornerShape(50),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                border = BorderStroke(
+                    1.dp,
+                    if (isOnSettings) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+                ),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
-                    .testTag("lang_toggle_button")
+                    .testTag("top_settings_button")
             ) {
                 Box(
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Translate,
-                        contentDescription = locString(R.string.lang_toggle_label),
+                        imageVector = Icons.Rounded.MaterialSettingsIcon,
+                        contentDescription = locString(R.string.settings_title),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
                     )

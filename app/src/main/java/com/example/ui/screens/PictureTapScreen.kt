@@ -82,6 +82,7 @@ fun PictureTapScreen(
     cards: List<PictureSoundCard>,
     playingSoundIds: Set<String>,
     isExtractingMedia: Boolean,
+    hapticEnabled: Boolean = true,
     onPlayCard: (PictureSoundCard) -> Unit,
     onStopAll: () -> Unit,
     onPickImageForCard: (cardId: String, uri: Uri) -> Unit,
@@ -180,7 +181,9 @@ fun PictureTapScreen(
                             .scale(scale)
                             .clip(MaterialTheme.shapes.extraLarge)
                             .clickable {
-                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                if (hapticEnabled) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                }
                                 onPlayCard(activeCard)
                             }
                             .testTag("hero_picture_tap_card")
@@ -422,7 +425,9 @@ fun PictureTapScreen(
                                         .clip(MaterialTheme.shapes.medium)
                                         .clickable {
                                             selectedCardId = card.id
-                                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            if (hapticEnabled) {
+                                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            }
                                             onPlayCard(card)
                                         }
                                         .testTag("picture_thumb_${card.id}")

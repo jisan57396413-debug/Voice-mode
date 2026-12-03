@@ -173,4 +173,29 @@
     <string name="delete_selected_count">Delete (%d)</string>
     <string name="no_voices_to_delete">No voices to delete.</string>
     <string name="voices_deleted_toast">Selected voice deleted!</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Customize audio, game bubble, language &amp; voice library</string>
+    <string name="settings_sec_general">Language &amp; Controls</string>
+    <string name="settings_language_title">App Language</string>
+    <string name="settings_language_desc">Switch between বাংলা and English</string>
+    <string name="settings_lang_bn">বাংলা</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_haptic_title">Tap Vibration</string>
+    <string name="settings_haptic_desc">Vibrate lightly when tapping a picture card</string>
+    <string name="settings_sec_audio">Sound &amp; Game Audio</string>
+    <string name="settings_single_sound_title">Single Sound Mode</string>
+    <string name="settings_single_sound_desc">Stop previous sound automatically before playing a new one</string>
+    <string name="settings_sec_bubble">Floating Game Bubble &amp; Permissions</string>
+    <string name="settings_open_bubble_setup">Open Game Bubble Setup</string>
+    <string name="settings_sec_library">Voice Library</string>
+    <string name="settings_saved_voices_count">Saved voices: %d</string>
+    <string name="settings_manage_voices">Add or Delete Voices</string>
+    <string name="settings_restore_default">Restore Omar On Fire Voice</string>
+    <string name="settings_restore_default_desc">Bring back the built-in Omar On Fire card if deleted</string>
+    <string name="settings_restored_toast">Omar On Fire card restored!</string>
+    <string name="settings_already_present_toast">Omar On Fire card is already on your Home screen.</string>
+    <string name="settings_sec_about">Guide &amp; App Info</string>
+    <string name="settings_app_version">VoiceMod v1.0 · Free Fire Prank Edition</string>
 </resources>
