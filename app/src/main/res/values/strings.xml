@@ -135,7 +135,7 @@
     <string name="set_sound_btn">Set Sound</string>
     <string name="add_picture_card_btn">Add Card</string>
     <string name="rename_card_title">Rename Picture Card</string>
-    <string name="rename_card_hint">Card name (e.g. Omar On Fire)</string>
+    <string name="rename_card_hint">Card name (e.g. Squad Prank)</string>
     <string name="assign_sound_title">Set Sound for Picture</string>
     <string name="import_audio_file_btn">Pick Audio File (MP3/WAV)</string>
     <string name="use_recorded_voice_btn">Use My Recorded Voice Mod</string>
@@ -149,13 +149,12 @@
     <string name="new_card_title">New Picture Prank</string>
     <string name="tts_unavailable_toast">Voice language not installed on this device. Try English text or record/import audio!</string>
     <string name="mic_init_error_toast">Microphone unavailable on this device.</string>
-    <string name="snd_omar_fire">Omar On Fire</string>
 
     <!-- Add Sound Interface -->
     <string name="add_sound_btn">Add Sound</string>
     <string name="add_sound_screen_title">Add New Sound</string>
     <string name="add_sound_screen_subtitle">Upload a video or MP3 to add its voice directly to your Home screen</string>
-    <string name="add_sound_name_hint">Sound name (optional, e.g. Omar Fire Clip)</string>
+    <string name="add_sound_name_hint">Sound name (optional, e.g. Funny Prank)</string>
     <string name="add_sound_pick_photo_optional">Pick Photo (Optional)</string>
     <string name="upload_video_title">Upload</string>
     <string name="upload_video_desc">Pick any video — converts to voice and adds to the first screen</string>
@@ -192,10 +191,6 @@
     <string name="settings_sec_library">Voice Library</string>
     <string name="settings_saved_voices_count">Saved voices: %d</string>
     <string name="settings_manage_voices">Add or Delete Voices</string>
-    <string name="settings_restore_default">Restore Omar On Fire Voice</string>
-    <string name="settings_restore_default_desc">Bring back the built-in Omar On Fire card if deleted</string>
-    <string name="settings_restored_toast">Omar On Fire card restored!</string>
-    <string name="settings_already_present_toast">Omar On Fire card is already on your Home screen.</string>
     <string name="settings_sec_about">Guide &amp; App Info</string>
     <string name="settings_app_version">VoiceMod v1.0 · Free Fire Prank Edition</string>
 </resources>

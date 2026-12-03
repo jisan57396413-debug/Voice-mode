@@ -400,7 +400,7 @@ private fun InGameOverlayPreview(activePreset: VoicePresetId) {
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    PreviewMiniChip(locString(R.string.snd_omar_fire), MaterialTheme.colorScheme.secondary, Modifier.weight(1f))
+                    PreviewMiniChip(locString(R.string.cat_gaming), MaterialTheme.colorScheme.secondary, Modifier.weight(1f))
                     PreviewMiniChip(locString(R.string.cat_custom), MaterialTheme.colorScheme.primary, Modifier.weight(1f))
                 }
             }

@@ -48,7 +48,5 @@ enum class TtsVoiceStyle(
 }
 
 object BuiltInSounds {
-    val all: List<BuiltInSound> = listOf(
-        BuiltInSound("omar_fire", R.string.snd_omar_fire, SoundCategory.GAMING, SoundAccent.MAGENTA, true)
-    )
+    val all: List<BuiltInSound> = emptyList()
 }

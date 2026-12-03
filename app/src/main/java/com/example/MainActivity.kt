@@ -354,7 +354,6 @@ fun VoiceModApp(
                                     launchSingleTop = true
                                 }
                             },
-                            onRestoreDefaultCard = viewModel::restoreDefaultOmarCard,
                             onNavigateBack = { navController.popBackStack() }
                         )
                     }

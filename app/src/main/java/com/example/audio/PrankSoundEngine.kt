@@ -6,7 +6,6 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaPlayer
 import android.media.audiofx.LoudnessEnhancer
-import com.example.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -56,10 +55,6 @@ class PrankSoundEngine(private val context: Context) {
 
     fun playBuiltIn(id: String, extraPlayingTag: String? = null) {
         val tag = extraPlayingTag ?: id
-        if (id == "omar_fire") {
-            playRawResource(tag, R.raw.omar_fire_voice)
-            return
-        }
         scope.launch {
             if (singleSoundMode) stopAll()
             val pcm = cache.getOrPut(id) { synthesizeSound(id) }
@@ -251,7 +246,6 @@ class PrankSoundEngine(private val context: Context) {
 
     private fun synthesizeSound(id: String): ShortArray {
         return when (id) {
-            "omar_fire" -> synthOmarFireHype()
             "airhorn" -> synthAirhorn()
             "headshot" -> synthHeadshot()
             "booyah" -> synthBooyah()
@@ -264,7 +258,7 @@ class PrankSoundEngine(private val context: Context) {
             "loot" -> synthLootCoin()
             "countdown" -> synthCountdown()
             "fart" -> synthTrollSplat()
-            else -> synthOmarFireHype()
+            else -> synthAirhorn()
         }
     }
 
@@ -280,48 +274,6 @@ class PrankSoundEngine(private val context: Context) {
 
     private fun toShort(v: Double): Short =
         (tanh(v) * 31500.0).toInt().coerceIn(-32768, 32767).toShort()
-
-    // Energetic Free Fire Battle-Royale Hype Intro: Bass drop + fire crackle + power chord fanfare
-    private fun synthOmarFireHype(): ShortArray {
-        val total = (SR * 1.35).toInt()
-        val out = ShortArray(total)
-        var bassPhase = 0.0
-        var leadPhase = 0.0
-        var fifthPhase = 0.0
-        for (i in 0 until total) {
-            val t = i.toDouble() / SR
-            // Punchy 808 bass drop
-            val bassFreq = 135.0 * exp(-t * 4.2) + 48.0
-            bassPhase += bassFreq / SR
-            val bassEnv = exp(-t * 2.2)
-            val bass = sin(2 * PI * bassPhase) * bassEnv * 0.95
-
-            // Dramatic 3-hit gaming synth riff: E4 -> G4 -> B4 -> E5
-            val noteFreq = when {
-                t < 0.16 -> 329.63
-                t < 0.32 -> 392.00
-                t < 0.48 -> 493.88
-                else -> 659.25
-            }
-            val noteStart = when {
-                t < 0.16 -> 0.0
-                t < 0.32 -> 0.16
-                t < 0.48 -> 0.32
-                else -> 0.48
-            }
-            val localT = t - noteStart
-            val leadEnv = if (t < 0.48) exp(-localT * 5.0) else exp(-localT * 2.4)
-            leadPhase += noteFreq / SR
-            fifthPhase += (noteFreq * 1.5) / SR
-            val lead = (sawWave(leadPhase) * 0.55 + squareWave(fifthPhase) * 0.25 + sin(2 * PI * leadPhase) * 0.4) * leadEnv
-
-            // Fire whoosh transient at start
-            val whoosh = if (t < 0.22) (Random.nextDouble() * 2.0 - 1.0) * exp(-t * 14.0) * 0.65 else 0.0
-
-            out[i] = toShort((bass + lead + whoosh) * 1.25)
-        }
-        return out
-    }
 
     // Classic MLG 3-hit brassy stadium horn: BEEP-BEEP-BEEEEEEP
     private fun synthAirhorn(): ShortArray {

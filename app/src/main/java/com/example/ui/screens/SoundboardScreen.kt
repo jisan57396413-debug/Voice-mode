@@ -4,7 +4,6 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,7 +36,6 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.Whatshot
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -70,8 +68,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
-import com.example.audio.BuiltInSound
-import com.example.audio.BuiltInSounds
 import com.example.audio.CustomPrankClip
 import com.example.audio.TtsVoiceStyle
 import com.example.ui.locString
@@ -276,18 +272,6 @@ fun SoundboardScreen(
                 }
             }
 
-            // User-provided Omar On Fire Voice Pad
-            items(BuiltInSounds.all, key = { it.id }) { sound ->
-                OmarVoiceCard(
-                    sound = sound,
-                    isPlaying = playingSoundIds.contains(sound.id),
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onPlayBuiltIn(sound.id)
-                    }
-                )
-            }
-
             // User's Custom Clips
             item {
                 Text(
@@ -358,71 +342,6 @@ fun SoundboardScreen(
                 }
             }
         )
-    }
-}
-
-@Composable
-private fun OmarVoiceCard(
-    sound: BuiltInSound,
-    isPlaying: Boolean,
-    onClick: () -> Unit
-) {
-    val accentColor = MaterialTheme.colorScheme.secondary
-    val bgColor by animateColorAsState(
-        targetValue = if (isPlaying) accentColor.copy(alpha = 0.28f)
-        else MaterialTheme.colorScheme.surfaceVariant,
-        label = "omar_pad_bg"
-    )
-    Card(
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = bgColor),
-        border = BorderStroke(if (isPlaying) 2.dp else 1.dp, accentColor),
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .clickable(onClick = onClick)
-            .testTag("sound_pad_${sound.id}")
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Surface(
-                color = accentColor.copy(alpha = 0.2f),
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.size(52.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = if (isPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.Whatshot,
-                        contentDescription = locString(sound.nameRes),
-                        tint = accentColor,
-                        modifier = Modifier.size(28.dp)
-                    )
-                }
-            }
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = locString(sound.nameRes),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = "আব্বে হালায় করস কি? · Free Fire Voice",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Icon(
-                imageVector = if (isPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.PlayArrow,
-                contentDescription = null,
-                tint = accentColor
-            )
-        }
     }
 }
 

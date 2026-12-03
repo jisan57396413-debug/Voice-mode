@@ -31,8 +31,10 @@ class PictureCardRepository(private val context: Context) {
                 val imgPath = obj.optString("customImagePath", "").takeIf { it.isNotEmpty() && File(it).exists() }
                 val wavPath = obj.optString("wavFilePath", "").takeIf { it.isNotEmpty() && File(it).exists() }
 
-                // Remove old uncustomized pre-built cards that the user did not provide
-                if ((id == "card_troll_horn" || id == "card_headshot") && imgPath == null && wavPath == null) {
+                // Remove old uncustomized pre-built cards and Omar On Fire
+                if (id == "card_omar_fire" ||
+                    ((id == "card_troll_horn" || id == "card_headshot") && imgPath == null && wavPath == null)
+                ) {
                     continue
                 }
 
@@ -41,10 +43,9 @@ class PictureCardRepository(private val context: Context) {
                 if (audioType == PictureAudioType.WAV_FILE && wavPath == null) {
                     audioType = PictureAudioType.BUILT_IN
                 }
-                var builtInId = obj.optString("builtInSoundId", "omar_fire").takeIf { it.isNotEmpty() }
-                if (id == "card_omar_fire" && audioType == PictureAudioType.TTS_PHRASE && wavPath == null) {
-                    audioType = PictureAudioType.BUILT_IN
-                    builtInId = "omar_fire"
+                val builtInId = obj.optString("builtInSoundId", "").takeIf { it.isNotEmpty() && it != "omar_fire" }
+                if (audioType == PictureAudioType.BUILT_IN && builtInId == null && wavPath == null) {
+                    continue
                 }
                 val styleStr = obj.optString("ttsStyle", TtsVoiceStyle.NORMAL.name)
                 val ttsStyle = runCatching { TtsVoiceStyle.valueOf(styleStr) }.getOrDefault(TtsVoiceStyle.NORMAL)
@@ -90,15 +91,5 @@ class PictureCardRepository(private val context: Context) {
         metaFile.writeText(arr.toString())
     }
 
-    fun defaultCards(): List<PictureSoundCard> = listOf(
-        PictureSoundCard(
-            id = "card_omar_fire",
-            title = "Omar On Fire",
-            subtitle = "আব্বে হালায় করস কি? · Free Fire Voice",
-            defaultArtworkKey = "fire_gamer",
-            audioType = PictureAudioType.BUILT_IN,
-            builtInSoundId = "omar_fire",
-            pinnedToOverlay = true
-        )
-    )
+    fun defaultCards(): List<PictureSoundCard> = emptyList()
 }

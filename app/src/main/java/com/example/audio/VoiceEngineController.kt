@@ -128,7 +128,9 @@ class VoiceEngineController private constructor(private val appContext: Context)
                 if (path != null && File(path).exists()) {
                     prankSoundEngine.playCustomFile(card.id, path)
                 } else {
-                    prankSoundEngine.playBuiltIn(card.builtInSoundId ?: "omar_fire", card.id)
+                    card.builtInSoundId?.takeIf { it.isNotBlank() && it != "omar_fire" }?.let {
+                        prankSoundEngine.playBuiltIn(it, card.id)
+                    }
                 }
             }
             PictureAudioType.TTS_PHRASE -> {
@@ -137,11 +139,15 @@ class VoiceEngineController private constructor(private val appContext: Context)
                     ttsPrankManager.speakPreview(spoken, card.ttsStyle)
                 } else false
                 if (!spoke) {
-                    prankSoundEngine.playBuiltIn(card.builtInSoundId ?: "omar_fire", card.id)
+                    card.builtInSoundId?.takeIf { it.isNotBlank() && it != "omar_fire" }?.let {
+                        prankSoundEngine.playBuiltIn(it, card.id)
+                    }
                 }
             }
             PictureAudioType.BUILT_IN -> {
-                prankSoundEngine.playBuiltIn(card.builtInSoundId ?: "omar_fire", card.id)
+                card.builtInSoundId?.takeIf { it.isNotBlank() && it != "omar_fire" }?.let {
+                    prankSoundEngine.playBuiltIn(it, card.id)
+                }
             }
         }
     }
@@ -272,7 +278,7 @@ class VoiceEngineController private constructor(private val appContext: Context)
             subtitle = "Tap picture to play",
             defaultArtworkKey = "fire_gamer",
             audioType = PictureAudioType.BUILT_IN,
-            builtInSoundId = "omar_fire",
+            builtInSoundId = null,
             pinnedToOverlay = true
         )
         updateCards { list -> listOf(newCard) + list }
@@ -350,13 +356,6 @@ class VoiceEngineController private constructor(private val appContext: Context)
             }
             list.filterNot { it.id in cardIds }
         }
-    }
-
-    fun restoreDefaultOmarCard(): Boolean {
-        val defaultCard = pictureCardRepository.defaultCards().firstOrNull() ?: return false
-        if (_pictureCards.value.any { it.id == defaultCard.id }) return false
-        updateCards { list -> listOf(defaultCard) + list }
-        return true
     }
 
     private fun updateCards(transform: (List<PictureSoundCard>) -> List<PictureSoundCard>) {

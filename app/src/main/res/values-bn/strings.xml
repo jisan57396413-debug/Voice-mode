@@ -135,7 +135,7 @@
     <string name="set_sound_btn">সাউন্ড সেট করুন</string>
     <string name="add_picture_card_btn">নতুন কার্ড</string>
     <string name="rename_card_title">ছবি কার্ডের নাম দিন</string>
-    <string name="rename_card_hint">নাম লিখুন (যেমন: ওমার অন ফায়ার)</string>
+    <string name="rename_card_hint">নাম লিখুন (যেমন: স্কোয়াড প্র্যাঙ্ক)</string>
     <string name="assign_sound_title">ছবির জন্য সাউন্ড সেট করুন</string>
     <string name="import_audio_file_btn">অডিও ফাইল নিন (MP3/WAV)</string>
     <string name="use_recorded_voice_btn">আমার রেকর্ড করা ভয়েস দিন</string>
@@ -149,13 +149,12 @@
     <string name="new_card_title">নতুন ছবির প্র্যাঙ্ক</string>
     <string name="tts_unavailable_toast">এই ফোনে বাংলা ভয়েস প্যাক নেই। ইংরেজিতে লিখুন বা নিজের ভয়েস রেকর্ড/ভিডিও থেকে নিন!</string>
     <string name="mic_init_error_toast">এই ডিভাইসে মাইক্রোফোন চালু করা যায়নি।</string>
-    <string name="snd_omar_fire">ওমার অন ফায়ার</string>
 
     <!-- Add Sound Interface -->
     <string name="add_sound_btn">Add Sound</string>
     <string name="add_sound_screen_title">নতুন সাউন্ড যোগ করুন</string>
     <string name="add_sound_screen_subtitle">ভিডিও বা MP3 আপলোড করলে সেটি প্রথম ইন্টারফেসে অ্যাড হয়ে যাবে</string>
-    <string name="add_sound_name_hint">সাউন্ডের নাম দিন (যেমন: ওমার ফায়ার ক্লিপ)</string>
+    <string name="add_sound_name_hint">সাউন্ডের নাম দিন (যেমন: ফানি প্র্যাঙ্ক)</string>
     <string name="add_sound_pick_photo_optional">ছবি সিলেক্ট করুন (ঐচ্ছিক)</string>
     <string name="upload_video_title">আপলোড (Upload)</string>
     <string name="upload_video_desc">এখানে ভিডিও দিলে ভিডিও থেকে ভয়েস হয়ে প্রথম পেজে অ্যাড হয়ে যাবে</string>
@@ -192,10 +191,6 @@
     <string name="settings_sec_library">ভয়েস লাইব্রেরি</string>
     <string name="settings_saved_voices_count">মোট সেভ করা ভয়েস: %dটি</string>
     <string name="settings_manage_voices">সাউন্ড যোগ বা ডিলিট করুন</string>
-    <string name="settings_restore_default">ওমার অন ফায়ার রিস্টোর করুন</string>
-    <string name="settings_restore_default_desc">ডিলিট করে ফেললে ডিফল্ট ওমার অন ফায়ার কার্ডটি ফিরিয়ে আনুন</string>
-    <string name="settings_restored_toast">ওমার অন ফায়ার কার্ড ফিরে এসেছে!</string>
-    <string name="settings_already_present_toast">ওমার অন ফায়ার কার্ডটি ইতিমধ্যেই আছে।</string>
     <string name="settings_sec_about">ব্যবহারবিধি ও অ্যাপ তথ্য</string>
     <string name="settings_app_version">VoiceMod v1.0 · ফ্রি ফায়ার প্র্যাঙ্ক এডিশন</string>
 </resources>

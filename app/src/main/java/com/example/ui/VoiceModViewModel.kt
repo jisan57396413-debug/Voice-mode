@@ -278,13 +278,6 @@ class VoiceModViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun restoreDefaultOmarCard() {
-        val restored = controller.restoreDefaultOmarCard()
-        _snackbarEvents.tryEmit(
-            if (restored) R.string.settings_restored_toast else R.string.settings_already_present_toast
-        )
-    }
-
     fun playBuiltInSound(soundId: String) {
         controller.playBuiltInSound(soundId)
     }
